@@ -5,15 +5,21 @@
     "tasks": [
         {
             "label": "build debug",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
+                "options": {
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "osx": {
                 "args": [
                     "config=debug_arm64"
-                ],
+                ]
             },
             "group": {
                 "kind": "build",
@@ -26,15 +32,21 @@
         },
         {
             "label": "build debug no premake",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
+                "options": {
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "osx": {
                 "args": [
                     "config=debug_arm64"
-                ],
+                ]
             },
             "group": {
                 "kind": "build",
@@ -46,23 +58,29 @@
         },
         {
             "label": "build release",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
                 "args": [
                     "config=release_x64"
                 ],
+                "options": {
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "linux": {
                 "args": [
                     "config=release_x64"
-                ],
+                ]
             },
             "osx": {
                 "args": [
                     "config=release_arm64"
-                ],
+                ]
             },
              "group": {
                 "kind": "build",
@@ -75,23 +93,29 @@
         },
         {
             "label": "Clean",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
                 "args": [
                     "clean"
                 ],
+                "options": {
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "linux": {
                 "args": [
                     "clean"
-                ],
+                ]
             },
             "osx": {
                 "args": [
                     "clean"
-                ],
+                ]
             },
              "group": {
                 "kind": "build",
@@ -104,7 +128,7 @@
         },
         {
             "label": "UpdateMake",
-            "type": "process",
+            "type": "shell",
             "command": "./premake5",
             "options": {
                 "cwd": "${workspaceFolder}/build/"
@@ -113,7 +137,14 @@
                 "gmake"
             ],
             "windows": {
-                "command": "./premake5.exe"
+                "command": ".\\premake5.exe",
+                "options": {
+                    "cwd": "${workspaceFolder}/build/",
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "linux": {
                 "command": "./premake5"
@@ -126,7 +157,7 @@
         },
         {
             "label": "Generate compile_commands.json",
-            "type": "process",
+            "type": "shell",
             "command": "./premake5",
             "options": {
                 "cwd": "${workspaceFolder}/build/"
@@ -135,7 +166,14 @@
                 "ecc"
             ],
             "windows": {
-                "command": "./premake5.exe"
+                "command": ".\\premake5.exe",
+                "options": {
+                    "cwd": "${workspaceFolder}/build/",
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": ["/d", "/c"]
+                    }
+                }
             },
             "linux": {
                 "command": "./premake5"
