@@ -400,6 +400,10 @@ build_files
 raylib-master
 Makefile
 /*.sln
+/*.slnx
+/*.vcxproj
+/*.vcxproj.filters
+/*.vcxproj.user
 
 # Vi and Vim
 *.swp

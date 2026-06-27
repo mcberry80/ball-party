@@ -527,7 +527,7 @@ int main(void)
     int lastBonusScore = 0;
     double levelStartTime = 0.0;
 
-    InitWindow(screenWidth, screenHeight, "Raylib - Portal Run");
+    InitWindow(screenWidth, screenHeight, "Ball Party");
     SetTargetFPS(60);
 
     StartGame(
